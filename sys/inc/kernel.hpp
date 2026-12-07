@@ -6,19 +6,18 @@
 namespace Sys
 {
 
-class Kernel
+namespace Kernel
 {
 
-public:
     void init();
     void run();
 
-private:
-    void handle_ex();
+    void handle_ex_hal();
+    void handle_ex(int a1, int a2);
+
     void handle_proc();
 
     static constexpr uint32_t MAX_PROCESSES = 32;
-
     std::array<Proc, MAX_PROCESSES> _processes;
 
 

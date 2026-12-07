@@ -8,7 +8,7 @@ void kernel_main()
     Sys::Kernel krnl;
     krnl.init();
     krnl.run();
-
+    
     return;
 }
 
@@ -17,7 +17,7 @@ __attribute__((naked))
 void boot(void)
 {
     __asm__ volatile(
-        "mv sp, %[stacktop]\n"
+        "mv sp, %[stack_top]\n"
         "j kernel_main\n"
         :
         : [stack_top] "r" (__stack_top)
